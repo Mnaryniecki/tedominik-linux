@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jak zacząć z Linuxem? – Przewodnik po TEDominiku</title>
+    <link rel="icon" type="image/png" href="img/tux-1996.png" />
+    <style>
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: #334155;
+        --fg: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --code-bg: #020617;
+      }
+
+      body.light {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #cbd5e1;
+        --fg: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-soft: #dbeafe;
+        --code-bg: #f1f5f9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2.2rem;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.6rem;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        line-height: 1.15;
+      }
+
+      h2 {
+        margin: 0 0 0.9rem;
+        font-size: 1.4rem;
+        line-height: 1.25;
+      }
+
+      p {
+        margin: 0 0 0.9rem;
+        color: var(--muted);
+      }
+
+      strong {
+        color: var(--fg);
+      }
+
+      .btn {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.2s, transform 0.15s;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.5rem 1.6rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .subcard {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.1rem 1.2rem;
+      }
+
+      body.light .subcard {
+        background: #f8fafc;
+      }
+
+      /* Interactive Quiz */
+      .quiz-q {
+        margin-bottom: 1rem;
+      }
+
+      .quiz-q label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        font-size: 0.95rem;
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .pill-btn {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.42rem 0.95rem;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .pill-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent);
+        font-weight: 700;
+      }
+
+      .quiz-result {
+        margin-top: 1.1rem;
+        padding: 1.1rem 1.25rem;
+        border-radius: 14px;
+        border: 2px solid var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .quiz-result p {
+        color: var(--fg);
+        margin: 0.35rem 0 0;
+      }
+
+      /* Interactive Checklist */
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+      }
+
+      .check-item:last-child {
+        border-bottom: none;
+      }
+
+      .check-item input {
+        margin-top: 0.25rem;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .check-item.done span {
+        text-decoration: line-through;
+        opacity: 0.65;
+      }
+
+      /* Copyable terminal snippets */
+      .cmd-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.65rem 0.9rem;
+        margin-top: 0.6rem;
+      }
+
+      .cmd-row > div {
+        min-width: 0;
+        word-break: break-word;
+      }
+
+      .cmd-row code {
+        color: var(--accent);
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+        font-size: 0.92rem;
+      }
+
+      .cmd-desc {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-left: 0.6rem;
+      }
+
+      .copy-btn {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.78rem;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--accent);
+      }
+
+      ul {
+        margin: 0.4rem 0 0;
+        padding-left: 1.2rem;
+        color: var(--muted);
+      }
+
+      li {
+        margin-bottom: 0.4rem;
+      }
+
+      @media print {
+        body {
+          --bg: #ffffff;
+          --card: #ffffff;
+          --fg: #0f172a;
+          --muted: #334155;
+          --border: #cbd5e1;
+        }
+        .btn, .copy-btn {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <span class="tag">TEDominik · Przewodnik startowy</span>
+          <h1>Jak zacząć zabawę z Linuxem?</h1>
+          <p>Bez stresu, bez formatowania całego życia i bez doktoratu z informatyki.</p>
+        </div>
+        <button class="btn" id="mode-btn" onclick="toggleMode()">☀️ Tryb jasny</button>
+      </header>
+
+      <!-- 1. Złota zasada -->
+      <section class="card">
+        <h2>1. Złota zasada: „Rzut o ścianę, aż styknie”</h2>
+        <p>
+          <strong>Traktuj swoje pierwsze distro jako coś tymczasowego.</strong> Nie podpisujesz cyrografu na całe życie – to bardziej jak jazda próbna. Jeśli przy pierwszej myśli poczujesz, że coś Ci nie leży (wygląd, układ paska, sklep z aplikacjami), nie męcz się na siłę. Zmień na inne, aż „kliknie”.
+        </p>
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div class="subcard">
+            <strong>🌐 Poziom 0: DistroSea.com</strong>
+            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">
+              Przeklikasz różne systemy prosto w przeglądarce, zero ryzyka. <em>(Uczciwie: sam nie używałem na co dzień, ale żeby zobaczyć wygląd pulpitu przed pobraniem czegokolwiek – super opcja).</em>
+            </p>
+          </div>
+          <div class="subcard">
+            <strong>💾 Poziom 1: Live USB (pendrive)</strong>
+            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">
+              System startuje z pendrive’a na Twoim prawdziwym sprzęcie. Czujesz normalną prędkość i sprawdzasz, czy Wi-Fi oraz dźwięk działają – a dysk zostaje nietknięty.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Interaktywny dobieracz -->
+      <section class="card">
+        <h2>2. Szybki dobieracz: od czego zacząć?</h2>
+        <div class="quiz-q">
+          <label>1. Jak bardzo chcesz teraz ingerować w komputer?</label>
+          <div class="pill-group" data-q="level">
+            <button class="pill-btn active" data-val="browser">Chcę tylko popatrzeć</button>
+            <button class="pill-btn" data-val="usb">Mam pendrive’a i chcę poklikać</button>
+            <button class="pill-btn" data-val="install">Chcę zainstalować na dysku</button>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <label>2. Czy potrzebujesz programów wyłącznie pod Windowsa (Valorant, LoL, Photoshop)?</label>
+          <div class="pill-group" data-q="win">
+            <button class="pill-btn active" data-val="yes">Tak, czasem potrzebuję</button>
+            <button class="pill-btn" data-val="no">Nie, wystarczy przeglądarka / gry ze Steama</button>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <label>3. Jaki styl pulpitu wolisz?</label>
+          <div class="pill-group" data-q="style">
+            <button class="pill-btn active" data-val="win">Jak Windows</button>
+            <button class="pill-btn" data-val="mac">Minimalizm jak Mac</button>
+            <button class="pill-btn" data-val="game">Gry i wydajność</button>
+          </div>
+        </div>
+        <div class="quiz-result" id="quiz-output"></div>
+      </section>
+
+      <!-- 3. Dual-boot i bezpieczeństwo -->
+      <section class="card">
+        <h2>3. Dual-boot jako „safety net” + checklista przed startem</h2>
+        <p>
+          <strong>Dual-boot</strong> (dwa systemy obok siebie – przy starcie wybierasz strzałką Windowsa albo Linuxa) to nie tylko sposób na gry z anti-cheatem. To przede wszystkim <strong>siatka bezpieczeństwa (safety net)</strong>: masz spokój głowy, bo wiesz, że przed pilnym deadlinem zawsze możesz wrócić na Windowsa.
+        </p>
+        <p>
+          <em>Z mojego doświadczenia:</em> sam miałem Linuxa na osobnym dysku twardym obok Windowsa i w praktyce po prostu wolałem odpalać Linuxa do codziennej pracy.
+        </p>
+
+        <strong style="display: block; margin-top: 1rem; margin-bottom: 0.4rem;">Checklista zanim klikniesz „Instaluj”:</strong>
+        <div id="checklist">
+          <label class="check-item"><input type="checkbox" data-key="c1" /><span><strong>Kopia zapasowa:</strong> zrzuć najważniejsze dokumenty/zdjęcia na pendrive’a albo chmurę.</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c2" /><span><strong>BitLocker i Fast Startup:</strong> w Windowsie wyłącz Fast Startup i sprawdź, czy dysk nie jest zaszyfrowany BitLockerem (inaczej instalator nie zmniejszy partycji).</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c3" /><span><strong>Dwa dyski?</strong> Jeśli masz w PC drugi fizyczny dysk, zainstaluj Linuxa na nim – Windows przy aktualizacjach nie zepsuje wtedy menu wyboru.</span></label>
+          <label class="check-item"><input type="checkbox" data-key="c4" /><span><strong>Spokój z powrotem:</strong> klucz licencyjny Windowsa jest zapisany w płycie głównej – zawsze możesz wrócić bez kupowania nowej licencji.</span></label>
+        </div>
+      </section>
+
+      <!-- 4. Wybór distro -->
+      <section class="card">
+        <h2>4. Jak wybrać distro (i czym jest DE)?</h2>
+        <p>
+          Najwięcej w codziennym odbiorze zmienia <strong>DE (środowisko graficzne)</strong> – czyli wygląd paska, okien i menu, a nie sama nazwa dystrybucji.
+        </p>
+        <ul>
+          <li><strong>Ubuntu</strong> – najpopularniejszy, największa baza poradników w internecie.</li>
+          <li><strong>Linux Mint / Zorin OS</strong> – najwygodniejsze po przesiadce z Windowsa (klasyczny pasek na dole).</li>
+          <li><strong>elementary OS</strong> – bardzo czysty, minimalistyczny styl zbliżony do macOS.</li>
+          <li><strong>SteamOS (AMD) / CachyOS (Nvidia)</strong> – jeśli zależy Ci głównie na grach i wydajności.</li>
+        </ul>
+      </section>
+
+      <!-- 5. Terminal -->
+      <section class="card">
+        <h2>5. Czy musisz używać terminala?</h2>
+        <p>
+          <strong>Nie musisz</strong> – na co dzień masz sklep z aplikacjami i normalne ustawienia. Ale warto wiedzieć jedno: jeśli w ciągu <strong>pierwszego miesiąca</strong> zdecydujesz się go czasem użyć, szybko zauważysz, że wiele rzeczy (instalacja programów, szukanie plików) robi się w nim <strong>dużo szybciej</strong> niż przeklikiwaniem w oknach.
+        </p>
+        <div class="cmd-row">
+          <div><code>ls</code><span class="cmd-desc">pokaż pliki w obecnym folderze</span></div>
+          <button class="copy-btn" onclick="copyCmd('ls', this)">Kopiuj</button>
+        </div>
+        <div class="cmd-row">
+          <div><code>cd nazwa</code><span class="cmd-desc">wejdź do folderu (<code>cd ..</code> cofa wyżej)</span></div>
+          <button class="copy-btn" onclick="copyCmd('cd ', this)">Kopiuj</button>
+        </div>
+        <div class="cmd-row">
+          <div><code>mkdir notatki</code><span class="cmd-desc">utwórz nowy folder</span></div>
+          <button class="copy-btn" onclick="copyCmd('mkdir notatki', this)">Kopiuj</button>
+        </div>
+        <div class="cmd-row">
+          <div><code>sudo apt install vlc</code><span class="cmd-desc">instalacja programu 1 linijką (Ubuntu/Mint; Fedora: <code>dnf</code>, Arch: <code>pacman</code>)</span></div>
+          <button class="copy-btn" onclick="copyCmd('sudo apt install vlc', this)">Kopiuj</button>
+        </div>
+        <div class="cmd-row">
+          <div><code>fd -e pdf ~/Studia</code><span class="cmd-desc">znajdź wszystkie PDF-y w sekundę</span></div>
+          <button class="copy-btn" onclick="copyCmd('fd -e pdf ~/Studia', this)">Kopiuj</button>
+        </div>
+      </section>
+
+      <!-- 6. Plan ratunkowy -->
+      <section class="card">
+        <h2>6. Co zrobić, gdy coś nie działa?</h2>
+        <ul>
+          <li><strong>Zapytaj AI w przeglądarce:</strong> wklej zdjęcie ekranu albo treść błędu i zapytaj po polsku jak człowieka.</li>
+          <li><strong>Społeczność:</strong> Ubuntu ma tysiące gotowych rozwiązań (<em>AskUbuntu</em>), a <em>Arch Wiki</em> to najlepsza baza wiedzy o Linuxie w sieci.</li>
+          <li><strong>Zawsze masz wyjście:</strong> jeśli dystrybucja Cię irytuje – zmień ją. A jeśli potrzebujesz Windowsa na już – masz swój dual-boot.</li>
+        </ul>
+      </section>
+    </div>
+
+    <script>
+      // Light/dark toggle
+      function toggleMode() {
+        document.body.classList.toggle('light');
+        document.getElementById('mode-btn').textContent = document.body.classList.contains('light')
+          ? '🌙 Tryb ciemny'
+          : '☀️ Tryb jasny';
+      }
+
+      // Interactive quiz
+      const state = { level: 'browser', win: 'yes', style: 'win' };
+      function renderQuiz() {
+        let distro = 'Ubuntu lub Linux Mint';
+        if (state.style === 'mac') distro = 'elementary OS';
+        if (state.style === 'game') distro = 'CachyOS (Nvidia) lub SteamOS (AMD)';
+
+        let pathTitle = 'Zacznij od DistroSea.com w przeglądarce';
+        let pathDesc = `Wejdź na distrosea.com i poklikaj przez 5 minut <strong>${distro}</strong> bez dotykania dysku.`;
+
+        if (state.level === 'usb') {
+          pathTitle = 'Odpal Live USB z pendrive’a';
+          pathDesc = `Pobierz <code>.iso</code> (np. <strong>${distro}</strong>), zgraj Rufusem lub BalenaEtcher i odpal z Boot Menu – przetestujesz prawdziwą prędkość bez instalacji.`;
+        } else if (state.level === 'install') {
+          if (state.win === 'yes') {
+            pathTitle = 'Zainstaluj jako Dual-boot (najlepszy safety net)';
+            pathDesc = `Zostaw Windowsa do gier/studiów, a obok wrzuć <strong>${distro}</strong>. Przy włączaniu komputera wybierasz system strzałką.`;
+          } else {
+            pathTitle = 'Śmiało: czysty Linux (lub na osobnym dysku)';
+            pathDesc = `Zacznij od <strong>${distro}</strong>. Pamiętaj tylko o kopii zapasowej przed startem – zawsze możesz potem zmienić distro, jeśli nie kliknie.`;
+          }
+        }
+
+        document.getElementById('quiz-output').innerHTML =
+          `<strong>👉 Rekomendacja: ${pathTitle}</strong><p>${pathDesc}</p>`;
+      }
+
+      document.querySelectorAll('.pill-group').forEach((group) => {
+        group.addEventListener('click', (e) => {
+          const btn = e.target.closest('.pill-btn');
+          if (!btn) return;
+          group.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[group.dataset.q] = btn.dataset.val;
+          renderQuiz();
+        });
+      });
+      renderQuiz();
+
+      // Persistent checklist
+      document.querySelectorAll('#checklist input').forEach((cb) => {
+        const key = 'tedominik_' + cb.dataset.key;
+        if (localStorage.getItem(key) === '1') {
+          cb.checked = true;
+          cb.closest('.check-item').classList.add('done');
+        }
+        cb.addEventListener('change', () => {
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+          cb.closest('.check-item').classList.toggle('done', cb.checked);
+        });
+      });
+
+      // Copy command helper
+      function copyCmd(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Skopiowano!';
+          setTimeout(() => (btn.textContent = orig), 1200);
+        });
+      }
+    </script>
+  </body>
+</html>
