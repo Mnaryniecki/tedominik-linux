@@ -265,6 +265,26 @@
         margin-bottom: 0.4rem;
       }
 
+      details.details-box {
+        margin-top: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.85rem 1.1rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      details.details-box summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 0.94rem;
+        user-select: none;
+      }
+
+      details.details-box[open] summary {
+        margin-bottom: 0.85rem;
+      }
+
       @media print {
         body {
           --bg: #ffffff;
@@ -376,17 +396,45 @@
         <div class="grid-2" style="margin-top: 1rem;">
           <div class="subcard">
             <strong>🪟 Klasyczne DE (na start)</strong>
-            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">
-              <strong>Cinnamon, GNOME, KDE Plasma</strong> – świetne na początek. Wszystko działa tak, jak znasz z Windowsa czy Maca: ikony, pasek zadań, przesuwanie okien myszką. Zero nowej nauki.
-            </p>
+            <ul style="font-size: 0.88rem; margin-top: 0.45rem;">
+              <li><strong>Cinnamon, KDE Plasma</strong> – znajome po Windowsie.</li>
+              <li><strong>GNOME, COSMIC</strong> – większy skok, super produktywność.</li>
+            </ul>
           </div>
           <div class="subcard">
             <strong>⌨️ TWM (po pierwszym tygodniu)</strong>
-            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">
-              <strong>niri, Hyprland (np. w Omarchy), i3, Sway</strong> – na początku wymagają paru dni przyzwyczajenia do skrótów, ale po tygodniu nie chce się wracać do zwykłych okien. Okna same układają się w kafelki, a wszystko robisz z klawiatury w ułamku sekundy.
-            </p>
+            <ul style="font-size: 0.88rem; margin-top: 0.45rem;">
+              <li><strong>Tiling</strong> (<em>i3, Sway, Hyprland</em>) – kafelki na ekranie.</li>
+              <li><strong>Scrolling</strong> (<em>niri, Hyprland</em>) – poziomy rząd okien.</li>
+              <li><strong>Shell:</strong> potrzebny gotowy pasek/menu (<em>Omarchy, Waybar</em>).</li>
+            </ul>
           </div>
         </div>
+
+        <details class="details-box">
+          <summary>Więcej szczegółów: dlaczego TWM po tygodniu, co z tym shellem i przykład z życia</summary>
+          <p style="font-size: 0.9rem; margin: 0 0 0.6rem;">
+            <strong>GNOME i COSMIC</strong> (np. w Pop!_OS) wymagają zmiany nawyków względem Windowsa, ale dają świetną produktywność (COSMIC ma nawet wbudowane kafelkowanie). Z kolei w <strong>TWM</strong> (<em>niri, Hyprland, i3, Sway</em>) pierwsze dni to nauka skrótów, ale po tygodniu obsługa okien z klawiatury staje się o wiele szybsza niż klikanie myszką.
+          </p>
+          <p style="font-size: 0.9rem; margin: 0 0 0.6rem;">
+            <strong>Ważne o TWM:</strong> czysty menedżer okien nie ma wbudowanego paska zadań, menu aplikacji ani powiadomień – warto użyć gotowego shella (np. <em>Omarchy</em> albo <em>Waybar</em>), bo bez niego jest krucho.
+          </p>
+          <div class="grid-2" style="margin: 0.7rem 0 0.85rem;">
+            <div class="subcard" style="padding: 0.75rem;">
+              <strong style="font-size: 0.88rem;">Bez shella</strong>
+              <p style="font-size: 0.8rem; margin: 0.2rem 0 0.5rem;">Ale brzydkie, kto coś takiego chce?! Odpalanie aplikacji tylko przez terminal – zero paska, zero launchera.</p>
+              <img src="img/twm-bez-shella.jpg" alt="TWM bez shella" style="width: 100%; border-radius: 8px; display: block;" />
+            </div>
+            <div class="subcard" style="padding: 0.75rem;">
+              <strong style="font-size: 0.88rem;">Z shellem</strong>
+              <p style="font-size: 0.8rem; margin: 0.2rem 0 0.5rem;">O, patrzcie jak ładnie! Ten sam TWM, ale z paskiem i launcherem.</p>
+              <img src="img/twm-z-shellem.jpg" alt="TWM z shellem" style="width: 100%; border-radius: 8px; display: block;" />
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; margin: 0;">
+            <strong>I najważniejsze: to zawsze da się zmienić bez reinstalacji całego systemu.</strong> Mój 11-letni brat używa Linux Minta z GNOME, a ja sam zainstalowałem CachyOS z KDE Plasma i potem po prostu przesiadłem się na <em>niri</em>.
+          </p>
+        </details>
       </section>
 
       <!-- 5. Terminal -->
